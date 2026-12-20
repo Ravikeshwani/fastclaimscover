@@ -1,0 +1,57 @@
+[project]
+name = "insuranceclaimagent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "langchain>=1.5.2",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openai>=1.8.7",
+    "langfuse>=5.3.0",
+    "langgraph>=1.2.25",
+    "langgraph-checkpoint-postgres>=3.2.1",
+    "mcp>=1.30.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "pyjwt[crypto]>=2.15.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+include = ["backend/**/*.py","agent/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM", "UP", "PL", "S", "PT", "FAST", "C90", "PLR1702"]
+preview = true
+explicit-preview-rules = true
+
+
+[tool.pyright]
+include = ["backend", "agent"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["backend", "agent"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib --cov --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["backend", "agent"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 80

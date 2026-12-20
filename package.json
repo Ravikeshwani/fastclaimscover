@@ -1,0 +1,33 @@
+{
+  "name": "insuranceclaimagent",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "private": "true",
+  "scripts": {
+    "format": "uv run ruff format && prettier --write package.json tsconfig.json",
+    "check:python": "uv run ruff format --check && uv run ruff check && uv run pyright && uv run pytest -q",
+    "check:ts": "prettier --check package.json tsconfig.json",
+    "check": "npm run check:python && npm run check:ts",
+    "dev": "concurrently -k -n backend,dashboard npm:dev:backend npm:dev:dashboard",
+    "dev:backend": "uv run -m uvicorn backend.main:app --reload --reload-dir backend",
+    "dev:dashboard": "vite dashboard"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ravikeshwani/fastclaimscover.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ravikeshwani/fastclaimscover/issues"
+  },
+  "homepage": "https://github.com/Ravikeshwani/fastclaimscover#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  }
+}
