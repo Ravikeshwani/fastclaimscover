@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "type": "module",
-  "private": "true",
+  "private": true,
   "scripts": {
     "format": "uv run ruff format && prettier --write package.json tsconfig.json",
     "check:python": "uv run ruff format --check && uv run ruff check && uv run pyright && uv run pytest -q",
