@@ -22,11 +22,11 @@ metadata = MetaData()
 handlers = Table(
     "handlers",
     metadata,
-    Column("id", Integer, primary_key=True),
+    Column("handler_id", String, primary_key=True),
     Column("name", String(255), nullable=False),
-    Column("description", Text, nullable=True),
-    Column("config", JSON, nullable=True),
-    Column("enabled", Boolean, default=True),
+    Column("role", String, nullable=False),
+    Column("email", String, nullable=False),
+    Column("can_approve_over_limit", Boolean, default=False),
 )
 
 policies = Table(
@@ -92,8 +92,8 @@ payments = Table(
     metadata,
     Column("claim_id", String, primary_key=True),
     Column("amount", Float, nullable=False),
-    Column("signed_off_by", String, nullable=False),
-    Column("signed_off_at", String, nullable=False),
+    Column("signed_off_by", String, nullable=True),
+    Column("signed_off_at", String, nullable=True),
     Column("paid_at", String, nullable=False),
 )
 
